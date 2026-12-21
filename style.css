@@ -1,0 +1,491 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #F5F7F0;
+    color: #263B35;
+}
+
+header {
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(23, 63, 58, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo,
+footer h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #173F3A;
+    text-decoration: none;
+}
+
+.logo span,
+footer span {
+    color: #6B9B83;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #465B52;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #6B9B83;
+}
+
+.hero {
+    min-height: 550px;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #E5EFE6, #F5F7F0);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tagline,
+.section-heading p {
+    color: #6B9B83;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: #6B9B83;
+}
+
+.hero-content > p:not(.tagline) {
+    color: #607168;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.main-btn,
+button {
+    display: inline-block;
+    border: none;
+    background: #173F3A;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+button:hover,
+.main-btn:hover {
+    background: #6B9B83;
+    transform: translateY(-2px);
+}
+
+.hero-image {
+    width: 300px;
+    height: 300px;
+    background: #DCE9DF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.food-emoji {
+    font-size: 150px;
+}
+
+.floating-food {
+    position: absolute;
+    top: 20px;
+    right: 0;
+    font-size: 55px;
+}
+
+.floating-food.second {
+    top: auto;
+    bottom: 5px;
+    left: 0;
+}
+
+.section {
+    padding: 80px 8%;
+}
+
+.alternate {
+    background: #EAF0E9;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin: 12px 0;
+}
+
+.section-heading span {
+    color: #718078;
+    font-size: 14px;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.demo-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(23, 63, 58, 0.05);
+    border: 1px solid #E1E9E1;
+    transition: 0.3s;
+}
+
+.demo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(23, 63, 58, 0.10);
+}
+
+.demo-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.demo-card p {
+    color: #718078;
+    font-size: 13px;
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+.demo-card button {
+    margin: 4px;
+    font-size: 12px;
+    padding: 10px 15px;
+}
+
+.demo-card input {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.output {
+    background: #EAF2EB;
+    border-left: 4px solid #6B9B83;
+    padding: 18px;
+    margin-top: 25px;
+    border-radius: 8px;
+    color: #465B52;
+    font-size: 14px;
+    min-height: 55px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.event-box {
+    background: #EAF2EB;
+    padding: 35px 10px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.event-box.active {
+    background: #173F3A;
+    color: white;
+}
+
+input {
+    border: 1px solid #D4DED5;
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #6B9B83;
+    box-shadow: 0 0 0 3px rgba(107, 155, 131, 0.15);
+}
+
+#demoForm button {
+    margin-top: 5px;
+}
+
+.menu-search {
+    max-width: 450px;
+    margin: 0 auto 35px;
+}
+
+.menu-search input {
+    width: 100%;
+    padding: 15px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(23, 63, 58, 0.05);
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(23, 63, 58, 0.10);
+}
+
+.food-image {
+    height: 130px;
+    background: #EAF2EB;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    margin-bottom: 18px;
+}
+
+.food-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.food-card p {
+    color: #6B9B83;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.add-btn {
+    width: 100%;
+}
+
+.cart-container {
+    background: #ffffff;
+    max-width: 800px;
+    margin: 65px auto 0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 30px rgba(23, 63, 58, 0.06);
+}
+
+.cart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #E1E9E1;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.cart-heading h2 {
+    font-size: 21px;
+}
+
+#cartCount {
+    color: #6B9B83;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 25px 5px;
+    color: #8A9990;
+    font-size: 14px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #E1E9E1;
+}
+
+.cart-item h4 {
+    font-size: 14px;
+}
+
+.cart-item small {
+    color: #718078;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button {
+    padding: 5px 10px;
+}
+
+.remove-btn {
+    background: #B94C4C;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.bill-details {
+    margin-top: 25px;
+}
+
+.bill-details div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    color: #607168;
+    font-size: 14px;
+}
+
+.bill-details .grand-total {
+    border-top: 1px solid #D4DED5;
+    margin-top: 10px;
+    padding-top: 18px;
+    font-size: 19px;
+    color: #173F3A;
+    font-weight: 700;
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 15px;
+}
+
+#orderOutput {
+    color: #438A68;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+footer {
+    background: #173F3A;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #DCE9DF;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .hero {
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .hero-image {
+        width: 230px;
+        height: 230px;
+    }
+
+    .food-emoji {
+        font-size: 110px;
+    }
+}
+
+@media (max-width: 550px) {
+    .section {
+        padding: 60px 5%;
+    }
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .cart-container {
+        padding: 18px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .cart-heading h2 {
+        font-size: 17px;
+    }
+}
