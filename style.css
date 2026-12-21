@@ -125,13 +125,17 @@ button:hover,
     width: 300px;
     height: 300px;
     background: #DCE9DF;
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
 }
-
+.hero-image img {
+    width: 100%;
+    max-width: 450px;
+    height: 350px;
+    object-fit: cover;
+}
 .food-emoji {
     font-size: 150px;
 }
@@ -487,5 +491,16 @@ footer p {
 
     .cart-heading h2 {
         font-size: 17px;
+    }
+}
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content,
+    .hero-image {
+        width: 100%;
     }
 }

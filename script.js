@@ -84,79 +84,60 @@ mouseBox.addEventListener("mouseover", function() {
     mouseBox.classList.add("active");
     mouseOutput.textContent = "Mouse Over!";
 });
-
 mouseBox.addEventListener("mouseout", function() {
     mouseBox.classList.remove("active");
     mouseOutput.textContent = "Mouse Out!";
 });
-
 mouseBox.addEventListener("mousedown", function() {
     mouseOutput.textContent = "Mouse Down!";
 });
-
 mouseBox.addEventListener("mouseup", function() {
     mouseOutput.textContent = "Mouse Up!";
 });
-
 mouseBox.addEventListener("mousemove", function(event) {
     mouseOutput.textContent =
         "X: " + event.offsetX + " Y: " + event.offsetY;
 });
-
 const keyboardInput = document.getElementById("keyboardInput");
 const keyboardOutput = document.getElementById("keyboardOutput");
-
 keyboardInput.addEventListener("keydown", function(event) {
     keyboardOutput.textContent = "Key Down: " + event.key;
 });
-
 keyboardInput.addEventListener("keyup", function(event) {
     keyboardOutput.textContent = "Key Up: " + event.key;
 });
-
 const demoForm = document.getElementById("demoForm");
 const demoName = document.getElementById("demoName");
 const formOutput = document.getElementById("formOutput");
-
 demoName.addEventListener("input", function() {
     formOutput.textContent = "You entered: " + demoName.value;
 });
-
 demoName.addEventListener("focus", function() {
     demoName.style.backgroundColor = "#DCE9DF";
 });
-
 demoName.addEventListener("blur", function() {
     demoName.style.backgroundColor = "white";
 });
-
 demoName.addEventListener("change", function() {
     console.log("Name Changed:", demoName.value);
 });
-
 demoForm.addEventListener("submit", function(event) {
     event.preventDefault();
-
     formOutput.textContent =
         "Welcome " + demoName.value + "! Form Submitted.";
 });
-
 window.addEventListener("resize", function() {
 
     document.getElementById("windowOutput").textContent =
         "Width: " + window.innerWidth +
         " Height: " + window.innerHeight;
-
 });
-
 window.addEventListener("scroll", function() {
     console.log("Scroll Position:", window.scrollY);
 });
-
 window.addEventListener("load", function() {
     console.log("Page Loaded Successfully!");
 });
-
 document.addEventListener("DOMContentLoaded", function() {
     console.log("HTML Document Loaded!");
 });
@@ -171,85 +152,60 @@ document.getElementById("domEventBtn").onclick = function() {
         "DOM Event Property Executed!";
 
 };
-
 const listenerBtn = document.getElementById("listenerBtn");
-
 function showListenerMessage() {
     document.getElementById("triggerOutput").textContent =
         "Event Listener Executed!";
 }
-
 listenerBtn.addEventListener("click", showListenerMessage);
-
-
 document.getElementById("removeListenerBtn").addEventListener("click", function() {
-
     listenerBtn.removeEventListener("click", showListenerMessage);
-
     document.getElementById("triggerOutput").textContent =
         "Event Listener Removed!";
 
 });
-
-
 document.getElementById("actualAddBtn").addEventListener("click", function() {
 
     document.getElementById("triggerOutput").textContent =
         "Sample Item Added!";
-
 });
-
 document.getElementById("autoClickBtn").addEventListener("click", function() {
     document.getElementById("actualAddBtn").click();
 });
-
-
 document.getElementById("cart").addEventListener("itemAdded", function() {
-
     document.getElementById("triggerOutput").textContent =
         "Custom Cart Event Received!";
 
 });
-
 document.getElementById("dispatchBtn").addEventListener("click", function() {
-
     let event = new Event("itemAdded");
     document.getElementById("cart").dispatchEvent(event);
 
 });
-
 document.addEventListener("orderPlaced", function(event) {
-
     document.getElementById("triggerOutput").textContent =
         "Order Status: " + event.detail.status +
         " | Order ID: " + event.detail.orderId;
-
 });
 
 document.getElementById("customEventBtn").addEventListener("click", function() {
-
     let orderEvent = new CustomEvent("orderPlaced", {
         detail: {
             orderId: 101,
             status: "Success"
         }
     });
-
     document.dispatchEvent(orderEvent);
 
 });
 function showAlert() {
-
     alert("Welcome to Campus Bites!");
 
     document.getElementById("popupOutput").textContent =
         "Alert Box Executed.";
-
 }
 function showConfirm() {
-
     let result = confirm("Do you want to continue?");
-
     if (result == true) {
         document.getElementById("popupOutput").textContent =
             "You clicked OK.";
@@ -257,25 +213,16 @@ function showConfirm() {
         document.getElementById("popupOutput").textContent =
             "You clicked Cancel.";
     }
-
 }
-
 function showPrompt() {
-
     let name = prompt("Enter your name:");
-
     if (name != null && name.trim() != "") {
-
         document.getElementById("popupOutput").textContent =
             "Welcome " + name + "!";
-
     } else {
-
         document.getElementById("popupOutput").textContent =
             "Name not entered.";
-
     }
-
 }
 const foodItems = [
     { id: 1, name: "Veg Fried Rice", price: 80 },
@@ -284,24 +231,17 @@ const foodItems = [
     { id: 4, name: "Sandwich", price: 50 },
     { id: 5, name: "Fresh Juice", price: 40 }
 ];
-
 let cart = [];
-
 function calculateSubtotal(price, quantity) {
     return price * quantity;
 }
-
 const calculateCartGST = function(amount) {
     return amount * gstRate / 100;
 };
-
 const calculateCartDiscount = (amount) => amount * 0.10;
-
 function addToCart(id) {
-
     let food = null;
     for (let i = 0; i < foodItems.length; i++) {
-
         if (foodItems[i].id == id) {
             food = foodItems[i];
             break;
@@ -324,41 +264,27 @@ function addToCart(id) {
 
     }
     if (found == false) {
-
         cart.push({
             id: food.id,
             name: food.name,
             price: food.price,
             quantity: 1
         });
-
     }
-
     renderCart();
     let event = new Event("itemAdded");
     document.getElementById("cart").dispatchEvent(event);
-
     console.log(food.name + " added to cart.");
-
 }
-
 let addButtons = document.querySelectorAll(".add-btn");
-
 addButtons.forEach(function(button) {
-
     button.addEventListener("click", function() {
-
         let id = Number(button.dataset.id);
         addToCart(id);
-
     });
-
 });
-
 function increaseQuantity(id) {
-
     for (let i = 0; i < cart.length; i++) {
-
         if (cart[i].id == id) {
             cart[i].quantity++;
             break;
@@ -384,26 +310,17 @@ function decreaseQuantity(id) {
 
             break;
         }
-
     }
-
     renderCart();
-
 }
-
 function removeItem(id) {
-
     for (let i = 0; i < cart.length; i++) {
-
         if (cart[i].id == id) {
             cart.splice(i, 1);
             break;
         }
-
     }
-
     renderCart();
-
 }
 
 function renderCart() {
@@ -487,7 +404,6 @@ function renderCart() {
     cartItems = totalQuantity;
 
 }
-
 const searchInput = document.getElementById("searchInput");
 
 searchInput.addEventListener("input", function() {
@@ -509,20 +425,16 @@ searchInput.addEventListener("input", function() {
     });
 
 });
-
 searchInput.addEventListener("keyup", function(event) {
     console.log("Key Released:", event.key);
 });
-
 document.getElementById("checkoutBtn").addEventListener("click", function() {
 
     if (cart.length == 0) {
 
         alert("Your cart is empty!");
         return;
-
     }
-
     let subtotal = 0;
 
     for (let i = 0; i < cart.length; i++) {
@@ -531,55 +443,39 @@ document.getElementById("checkoutBtn").addEventListener("click", function() {
             cart[i].quantity
         );
     }
-
     let discount = calculateCartDiscount(subtotal);
-
     let amount = subtotal - discount;
-
     let gst = calculateCartGST(amount);
-
     let finalAmount = amount + gst;
-
     let result = confirm(
         "Your Final Bill is ₹" + finalAmount.toFixed(2) +
         "\nDo you want to place the order?"
     );
-
     if (result == true) {
-
         let customerName = prompt("Enter your name:");
-
         if (customerName == null || customerName.trim() == "") {
-
             alert("Please enter your name.");
             return;
 
         }
-
         customerName = customerName.trim();
-
         document.getElementById("orderOutput").textContent =
             "Thank you " + customerName +
             "! Your order has been placed successfully.";
-
         let orderEvent = new CustomEvent("orderPlaced", {
             detail: {
                 orderId: 101,
                 status: "Success"
             }
         });
-
         document.dispatchEvent(orderEvent);
-
         alert(
             "Order Placed Successfully!" +
             "\nCustomer: " + customerName +
             "\nTotal: ₹" + finalAmount.toFixed(2)
         );
-
         cart = [];
         renderCart();
-
     } else {
         document.getElementById("orderOutput").textContent =
             "Order Cancelled. Continue Shopping!";
